@@ -1,0 +1,26 @@
+<svg width="760" height="420" viewBox="0 0 760 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="420" rx="34" fill="url(#bg)"/>
+  <circle cx="600" cy="70" r="138" fill="#E8ECFF" opacity=".72"/>
+  <circle cx="124" cy="334" r="152" fill="#E8FAFF" opacity=".68"/>
+  <path d="M116 172H496" stroke="#D4DAF4" stroke-width="2"/>
+  <path d="M132 172L306 82L480 172" fill="#fff" stroke="#7767ED" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="166" y="172" width="48" height="132" rx="8" fill="#F8FAFF" stroke="#B9C2F5" stroke-width="5"/>
+  <rect x="250" y="172" width="48" height="132" rx="8" fill="#F8FAFF" stroke="#B9C2F5" stroke-width="5"/>
+  <rect x="334" y="172" width="48" height="132" rx="8" fill="#F8FAFF" stroke="#B9C2F5" stroke-width="5"/>
+  <rect x="418" y="172" width="48" height="132" rx="8" fill="#F8FAFF" stroke="#B9C2F5" stroke-width="5"/>
+  <rect x="126" y="304" width="388" height="34" rx="12" fill="#fff" stroke="#D4DAF4" stroke-width="5"/>
+  <rect x="94" y="338" width="452" height="38" rx="14" fill="#7164EB"/>
+  <path d="M564 156C584 124 623 113 657 130C697 150 708 203 679 237C650 270 595 267 568 232C552 211 550 179 564 156Z" fill="#fff" stroke="#C9D2F7" stroke-width="4"/>
+  <path d="M584 183H664" stroke="#55CBC1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M584 211H641" stroke="#7767ED" stroke-width="8" stroke-linecap="round"/>
+  <path d="M583 238H666" stroke="#D4DAF4" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="614" cy="88" r="11" fill="#fff"/>
+  <circle cx="614" cy="88" r="27" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="26" x2="724" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBFCFF"/>
+      <stop offset=".52" stop-color="#F1F4FF"/>
+      <stop offset="1" stop-color="#EAF9FF"/>
+    </linearGradient>
+  </defs>
+</svg>
