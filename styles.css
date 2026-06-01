@@ -1356,16 +1356,27 @@ blockquote {
 }
 .demo {
   border-radius: 30px;
-  padding: 39px 48px;
-  min-height: 151px;
-  display: flex; justify-content: space-between; align-items: center;
+  padding: 38px 46px;
+  min-height: 172px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 34px;
+  align-items: center;
   background:
     radial-gradient(circle at 20% 30%, rgba(161,145,246,.13), transparent 41%),
     rgba(255,255,255,.56);
 }
-.demo h2 { font-family: "Onder", "Onest", Arial, sans-serif; font-size: 26px; line-height: 1.2; letter-spacing: 0; font-weight: 400; }
-.demo p { margin-top: 11px; color: var(--ink-soft); font-size: 13px; }
-.demo-actions { display: flex; gap: 17px; }
+.demo h2 {
+  max-width: 520px;
+  font-family: "Onder", "Onest", Arial, sans-serif;
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.78;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.demo p { margin-top: 12px; color: var(--ink-soft); font-size: 13px; }
+.demo-actions { display: flex; gap: 14px; align-items: center; justify-content: flex-end; }
+.demo-actions .btn { min-width: 210px; padding: 0 24px; }
 
 .case-header {
   height: 82px;
@@ -1752,11 +1763,12 @@ blockquote {
   .connector { display: none; }
   .case { display: block; padding: 32px 26px; }
   .case-stats { margin-top: 34px; }
-  .security, .demo, .trust-proof { display: block; }
+  .security, .trust-proof { display: block; }
+  .demo { grid-template-columns: 1fr; }
   .security article { margin-bottom: 15px; }
   .trust-proof div { justify-content: flex-start; margin-top: 16px; }
   .pricing-strip, .faq-grid { grid-template-columns: 1fr; }
-  .demo-actions { margin-top: 28px; }
+  .demo-actions { margin-top: 26px; justify-content: flex-start; }
   .case-header { height: 80px; }
   .case-detail-hero { padding-top: 22px; }
   .case-hero-card,
@@ -1877,8 +1889,9 @@ blockquote {
   .pricing-strip article, .faq-grid article { padding: 22px; }
   .faq-head h2 { font-size: 20px; }
   .demo { padding: 28px 22px; }
-  .demo h2 { font-size: 18px; }
-  .demo-actions { flex-direction: column; }
+  .demo h2 { font-size: 18px; line-height: 1.6; }
+  .demo-actions { flex-direction: column; align-items: stretch; }
+  .demo-actions .btn { width: 100%; min-width: 0; }
   .case-detail-hero,
   .case-context,
   .case-problems,
@@ -1944,5 +1957,7 @@ blockquote {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+
 
 
