@@ -6135,6 +6135,8 @@ blockquote {
   font-size: clamp(38px, 3vw, 46px);
   line-height: .9;
   letter-spacing: 0;
+  min-width: 68px;
+  text-align: center;
 }
 
 .hero-visual .hero-step span {
@@ -6256,6 +6258,56 @@ blockquote {
 
 .hero-visual .hero-steps::after {
   left: calc(66.666% - 2px);
+}
+
+/* Equal distribution for hero step numbers and separator lines. */
+.hero-visual .hero-steps {
+  display: block;
+}
+
+.hero-visual .hero-step,
+.hero-visual .hero-step:first-child,
+.hero-visual .hero-step:nth-child(2),
+.hero-visual .hero-step:nth-child(3) {
+  position: absolute;
+  top: 0;
+  width: max-content;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-visual .hero-step:first-child {
+  left: 0;
+}
+
+.hero-visual .hero-step:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-visual .hero-step:nth-child(3) {
+  right: 0;
+}
+
+.hero-visual .hero-step:first-child span,
+.hero-visual .hero-step:nth-child(3) span {
+  transform: none;
+}
+
+.hero-visual .hero-steps::before,
+.hero-visual .hero-steps::after {
+  top: 22px;
+  --hero-step-line-width: clamp(78px, 7.2vw, 102px);
+  width: var(--hero-step-line-width);
+  transform: none;
+}
+
+.hero-visual .hero-steps::before {
+  left: calc(25% + 17px - var(--hero-step-line-width) / 2);
+}
+
+.hero-visual .hero-steps::after {
+  left: calc(75% - 17px - var(--hero-step-line-width) / 2);
 }
 
 /* Workflow AI-analysis footer: one shared plaque with the same four icon labels. */
