@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
             <span class="title-line">РАБОТАЕТ ВАША</span>
             <span class="title-line">КОМАНДА</span>
           </h1>
-          <p class="lead">RConf AI строит карту рабочих связей из Random-мессенджера и показывает, как реально общаются сотрудники, команды и руководители.</p>
+          <p class="lead">RConf AI строит карту рабочих связей из Rendall X-мессенджера и показывает, как реально общаются сотрудники, команды и руководители.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#demo">Обсудить решение для команды <span>→</span></a>
             <a class="btn btn-secondary" href="#scenarios"><span class="play">▶</span> Как это работает</a>
@@ -96,13 +97,20 @@
             <strong>Усилить обмен<br>обратной связью</strong>
             <span class="arrow">→</span>
           </article>
-          <div class="status glass"><span class="clock">◷</span> Отчет готов за 5 минут</div>
-          <article class="flow glass">
-            <div><span class="flow-icon">◯</span><small>Диалог</small></div>
-            <span class="line"></span>
-            <div><span class="flow-icon">✦</span><small>Анализ</small></div>
-            <span class="line"></span>
-            <div><span class="flow-icon mint">↗</span><small>Развитие</small></div>
+          <a class="status report-trigger glass" href="./report-demo.html"><span class="clock">◷</span> Отчет готов за 5 минут</a>
+          <article class="flow hero-steps glass" aria-label="Этапы анализа RConf AI">
+            <div class="hero-step">
+              <strong>01</strong>
+              <span>Диалог</span>
+            </div>
+            <div class="hero-step">
+              <strong>02</strong>
+              <span>Анализ</span>
+            </div>
+            <div class="hero-step">
+              <strong>03</strong>
+              <span>Развитие</span>
+            </div>
           </article>
         </div>
       </div>
@@ -112,8 +120,8 @@
       <div class="container network-grid">
         <div class="network-copy reveal">
           <p class="eyebrow">ГЛАВНАЯ ФИШКА RCONF AI</p>
-          <h2>НЕ ПРОСТО АНАЛИЗ ВСТРЕЧ,<br>А КАРТА КОММУНИКАЦИЙ КОМАНДЫ</h2>
-          <p>Команда общается в Random по рабочим вопросам. RConf AI собирает структуру этих взаимодействий и строит граф: кто с кем говорит, как часто, в какую сторону идет связь и где коммуникация проседает.</p>
+          <h2>НЕ ПРОСТО АНАЛИЗ ВСТРЕЧ,<br>А КАРТА ВЗАИМОДЕЙСТВИЙ ВНУТРИ КОМПАНИИ</h2>
+          <p>Команда общается в Rendall X по рабочим вопросам. RConf AI собирает структуру этих взаимодействий и строит граф: кто с кем говорит, как часто, в какую сторону идет связь и где коммуникация проседает.</p>
           <div class="network-points">
             <span>Кто замкнут на одного человека</span>
             <span>Кто выпадает из командного контура</span>
@@ -122,9 +130,12 @@
           </div>
         </div>
 
-        <article class="network-stage glass reveal" aria-label="Коммуникационный граф команды">
+        <article class="network-stage network-stage-image glass reveal" aria-label="Карта взаимодействий внутри компании">
+          <video class="network-stage-video" autoplay muted loop playsinline poster="./assets/network-office-communications.png" aria-hidden="true">
+            <source src="./assets/b3407e6d-e7ad-4632-bd95-78068303fdf3.mp4" type="video/mp4">
+          </video>
           <div class="random-chat glass">
-            <span>Random</span>
+            <span>Rendall X</span>
             <p><strong>Анна</strong> уточняет статус запуска</p>
             <p><strong>Игорь</strong> отвечает только руководителю</p>
             <p><strong>Команда</strong> обсуждает блокер</p>
@@ -136,12 +147,12 @@
               <path class="link link-soft" d="M206 57 C238 92, 260 126, 318 174" />
               <path class="link link-risk" d="M206 244 C176 198, 142 176, 92 154" />
               <path class="link link-soft" d="M318 174 C308 128, 314 96, 206 57" />
+              <path class="link link-soft link-fine" d="M36 92 C104 36, 190 28, 365 82" />
+              <path class="link link-strong link-fine" d="M28 214 C112 158, 222 150, 390 222" />
+              <path class="link link-soft link-fine" d="M70 52 C150 126, 242 146, 382 120" />
+              <path class="link link-risk link-fine" d="M52 260 C126 206, 236 196, 336 36" />
+              <path class="link link-strong link-fine" d="M142 18 C176 98, 226 174, 244 286" />
             </svg>
-            <span class="person lead-node">Руководитель</span>
-            <span class="person node-a">HR</span>
-            <span class="person node-b">Продажи</span>
-            <span class="person node-c is-risk">Слабая связь</span>
-            <span class="person node-d">Продукт</span>
           </div>
           <div class="ai-finding glass">
             <span>AI-ВЫВОД</span>
@@ -247,53 +258,168 @@
     </section>
 
     <section class="workflow section-glow" id="scenarios">
-      <div class="container">
+      <div class="container workflow-container">
         <div class="section-head reveal">
           <p class="eyebrow centered">КАК РАБОТАЕТ RCONF AI</p>
           <h2>ИЗ РАБОЧЕГО ДИАЛОГА —<br>В РАЗВИТИЕ КОМАНДЫ</h2>
-          <p>RConf AI анализирует рабочие коммуникации, выявляет сильные стороны и точки роста, помогая руководителю развивать команду на основе реальных данных.</p>
+          <p>RConf AI превращает коммуникации из Rendall X в карту связей, AI-сигналы и понятные действия для руководителя.</p>
         </div>
 
-        <div class="steps">
-          <article class="step glass step-dialog reveal">
-            <span class="step-number">01</span>
-            <p class="label">ДИАЛОГ</p>
-            <h3>Встречи и интервью</h3>
-            <p class="step-copy">Команда общается в привычном формате.</p>
-            <div class="conversation-ui">
-              <span class="avatar a"></span><span class="avatar b"></span><span class="avatar c"></span>
-              <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="workflow-board">
+          <article class="process-card process-dialog process-dialog-html glass reveal">
+            <div class="dialog-card-head">
+              <p class="label">ДИАЛОГ</p>
+              <span class="step-number">01</span>
+            </div>
+            <h3>Команда общается<br>в Rendall X</h3>
+
+            <div class="dialog-shell" aria-label="Пример диалога в Rendall X">
+              <nav class="dialog-nav" aria-label="Разделы мессенджера">
+                <span class="dialog-nav-item is-active" aria-label="Разговор">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.6 16.2h-.9a2.7 2.7 0 0 1-2.7-2.7V7.7A2.7 2.7 0 0 1 5.7 5h12.6A2.7 2.7 0 0 1 21 7.7v5.8a2.7 2.7 0 0 1-2.7 2.7h-5.8l-4.1 3.1c-.7.5-1.8 0-1.8-.9v-2.2Z"/>
+                    <path d="M8 9.3h7.8M8 12.1h4.8"/>
+                  </svg>
+                </span>
+                <span class="dialog-nav-item" aria-label="Команда">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9.4 11.1a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2ZM3.8 19.2c.3-3.2 2.4-5.2 5.6-5.2s5.3 2 5.6 5.2"/>
+                    <path d="M16.2 11.4a2.5 2.5 0 1 0 0-5M16.5 14.2c2.2.4 3.5 2 3.7 4.4"/>
+                  </svg>
+                </span>
+                <span class="dialog-nav-item" aria-label="Каналы">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9.2 4.4 7.3 19.6M16.7 4.4l-1.9 15.2M4.6 9h15.7M3.9 15h15.7"/>
+                  </svg>
+                </span>
+                <span class="dialog-nav-item" aria-label="Календарь">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.8 4.4v3M17.2 4.4v3M4.7 8.2h14.6M6.3 6h11.4a2.3 2.3 0 0 1 2.3 2.3v9.4a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 17.7V8.3A2.3 2.3 0 0 1 6.3 6Z"/>
+                  </svg>
+                </span>
+                <span class="dialog-nav-item" aria-label="Еще">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5.7 12h.1M12 12h.1M18.3 12h.1"/>
+                  </svg>
+                </span>
+              </nav>
+
+              <div class="dialog-chat">
+                <div class="dialog-chat-title">Rendall X</div>
+                <div class="dialog-message">
+                  <span class="dialog-avatar avatar-anna" aria-hidden="true"></span>
+                  <p><b>Анна</b><time>10:15</time><br>Обсудили запуск новой функции<br>на следующей неделе.</p>
+                </div>
+                <div class="dialog-message is-mint">
+                  <span class="dialog-avatar avatar-igor" aria-hidden="true"></span>
+                  <p><b>Игорь</b><time>10:16</time><br>Нужна поддержка дизайна<br>и аналитики.</p>
+                </div>
+                <div class="dialog-message is-short">
+                  <span class="dialog-avatar avatar-maria" aria-hidden="true"></span>
+                  <p><b>Мария</b><time>10:18</time><br>Созвон в пятницу в 15:00 <span class="dialog-check">✓</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dialog-meeting">
+              <strong>Интервью и встречи</strong>
+              <span class="dialog-mini avatar-igor" aria-hidden="true"></span>
+              <span class="dialog-mini avatar-oleg" aria-hidden="true"></span>
+              <span class="dialog-mini avatar-maria" aria-hidden="true"></span>
+              <em><i></i>7 на этой неделе</em>
             </div>
           </article>
-          <div class="connector" aria-hidden="true"><span></span></div>
-          <article class="step glass step-analysis reveal">
-            <span class="step-number">02</span>
-            <p class="label">AI-АНАЛИЗ</p>
-            <h3>Структура и сигналы</h3>
-            <p class="step-copy">Компетенции, вовлеченность, темы и динамика.</p>
-            <div class="signals">
-              <span>Сотрудничество</span><span>Обратная связь</span><span>Лидерство</span>
+
+          <div class="process-arrow" aria-hidden="true"><span></span></div>
+
+          <article class="process-card process-ai process-ai-html glass reveal">
+            <div class="ai-card-head">
+              <p class="label">AI-АНАЛИЗ</p>
+              <span class="step-number">02</span>
             </div>
-            <div class="analysis-line"><span></span></div>
+            <h3>Нейросеть строит карту сигналов</h3>
+
+            <div class="ai-stage" aria-label="Карта AI-сигналов команды">
+              <div class="ai-map">
+                <img src="./assets/ChatGPT Image 2 июн. 2026 г., 23_21_30.png" alt="Мозг с нейронными связями и участниками команды">
+              </div>
+
+              <aside class="ai-signal-panel">
+                <strong>AI-СИГНАЛЫ</strong>
+                <p><span>Вовлеченность</span><b>78% ↑</b></p>
+                <p><span>Риски выгорания</span><b class="is-warm">2</b></p>
+                <p><span>Слабые связи</span><b class="is-violet">5</b></p>
+                <p><span>Темы роста</span><b>7 ↗</b></p>
+              </aside>
+            </div>
+
+            <div class="ai-pill-row">
+              <span class="ai-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 11.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.4-3.2 2.2-5 4.9-5s4.5 1.8 4.9 5M16.4 11.5a2.4 2.4 0 1 0 0-4.8M16.8 14.2c2.1.5 3.3 2.1 3.6 4.5"/></svg>
+                Вовлеченность
+              </span>
+              <span class="ai-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10M7 12h10M7 17h10M4 7h.1M4 12h.1M4 17h.1"/></svg>
+                Темы
+              </span>
+              <span class="ai-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 14.4 14.4 9.6M8.2 11.6l-1.4 1.4a3.4 3.4 0 0 0 4.8 4.8l1.4-1.4M15.8 12.4l1.4-1.4a3.4 3.4 0 0 0-4.8-4.8L11 7.6"/></svg>
+                Слабые связи
+              </span>
+              <span class="ai-pill ai-pill-dynamics">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5 9.2 13l3.3 2.8L19 7.5M19 7.5v5M19 7.5h-5"/></svg>
+                Динамика
+              </span>
+            </div>
           </article>
-          <div class="connector" aria-hidden="true"><span></span></div>
-          <article class="step glass step-growth reveal">
-            <span class="step-number">03</span>
-            <p class="label">РАЗВИТИЕ</p>
-            <h3>Рекомендации команде</h3>
-            <p class="step-copy">Планы роста и решения под контролем человека.</p>
-            <div class="recommendation">
-              <small>РЕКОМЕНДАЦИЯ</small>
-              <strong>Усилить регулярную обратную связь</strong>
-              <em>Решение руководителя</em>
+
+          <div class="process-arrow" aria-hidden="true"><span></span></div>
+
+          <article class="process-card process-growth process-growth-html glass reveal">
+            <div class="growth-card-head">
+              <p class="label">РАЗВИТИЕ</p>
+              <span class="step-number">03</span>
+            </div>
+            <h3>Рекомендации и рост</h3>
+
+            <div class="growth-stage" aria-label="Рекомендации и рост команды">
+              <div class="growth-rocket-art">
+                <img src="./assets/ChatGPT Image 2 июн. 2026 г., 23_40_17.png" alt="Ракета и график роста">
+              </div>
+
+              <aside class="growth-recommendation">
+                <div>
+                  <small>РЕКОМЕНДАЦИЯ</small>
+                  <span class="growth-network-icon" aria-hidden="true">
+                    <svg viewBox="0 0 44 44">
+                      <path d="M14 15 28 12 31 28 17 31 14 15Z"/>
+                      <path d="M14 15 31 28M28 12 17 31"/>
+                      <circle cx="14" cy="15" r="4"/>
+                      <circle cx="28" cy="12" r="4"/>
+                      <circle cx="31" cy="28" r="4"/>
+                      <circle cx="17" cy="31" r="4"/>
+                    </svg>
+                  </span>
+                </div>
+                <strong>Усилить связь<br>в команде</strong>
+                <p>Организовать парные созвоны между участниками с низким уровнем взаимодействия.</p>
+              </aside>
+            </div>
+
+            <div class="growth-action-row">
+              <a class="workflow-report-link" href="./report-demo.html">
+                <span class="report-link-icon" aria-hidden="true">◷</span>
+                <strong>Отчет</strong>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         </div>
 
         <div class="principles glass reveal">
-          <span>◎ Анализ реальных коммуникаций</span>
-          <span>◇ Без оценки вслепую</span>
-          <span>✓ Человек принимает решение</span>
+          <span><i>◎</i> Анализ реальных коммуникаций</span>
+          <span><i>◇</i> Без оценки вслепую</span>
+          <span><i>✓</i> Человек принимает решение</span>
         </div>
       </div>
     </section>
@@ -314,8 +440,8 @@
             <blockquote>«Мы быстрее видим точки роста команды и можем действовать точнее».</blockquote>
           </div>
           <div class="case-stats">
-            <div><strong>−70%</strong><span>затрат на оценку</span></div>
-            <div><strong>x3</strong><span>охват сотрудников</span></div>
+            <div><strong>70%</strong><span>затрат на оценку</span></div>
+            <div><strong>x2</strong><span>охват сотрудников</span></div>
             <div><strong>10 072</strong><span>часа сэкономлено</span></div>
           </div>
         </article>
