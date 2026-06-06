@@ -6441,6 +6441,17 @@ body.request-lock {
   }
 }
 
+/* Hard guard for GitHub Pages/cache states: request forms must never render inline. */
+.request-modal:not(.is-open):not(:target) {
+  display: none !important;
+}
+
+.request-modal.is-open,
+.request-modal:target {
+  display: grid !important;
+  position: fixed !important;
+}
+
 /* Final mobile hero fit: keep the real title and CTA readable in narrow screenshots/mockups. */
 @media (max-width: 760px) {
   .hero h1 {
