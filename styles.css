@@ -6447,9 +6447,16 @@ body.request-lock {
 }
 
 .request-modal.is-open,
-.request-modal:target {
+.request-modal.is-open:target {
   display: grid !important;
   position: fixed !important;
+}
+
+.request-modal:target:not(.is-open) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Final mobile hero fit: keep the real title and CTA readable in narrow screenshots/mockups. */
