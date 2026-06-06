@@ -89,3 +89,44 @@ const countObserver = new IntersectionObserver((entries) => {
 });
 
 countItems.forEach((item) => countObserver.observe(item));
+
+const requestModals = document.querySelectorAll(".request-modal");
+const requestOpenButtons = document.querySelectorAll(".demo-request-open, .audit-request-open");
+const requestCloseButtons = document.querySelectorAll("[data-request-close]");
+
+const closeRequestModal = () => {
+  requestModals.forEach((modal) => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  });
+  document.body.classList.remove("request-lock");
+  if (["#demo-request", "#audit-request"].includes(window.location.hash)) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+};
+
+const openRequestModal = (modal) => {
+  if (!modal) return;
+  closeRequestModal();
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("request-lock");
+  modal.querySelector("input, select, textarea, button")?.focus();
+};
+
+requestOpenButtons.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    openRequestModal(document.querySelector(button.getAttribute("href")));
+  });
+});
+
+requestCloseButtons.forEach((button) => {
+  button.addEventListener("click", closeRequestModal);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeRequestModal();
+  }
+});
