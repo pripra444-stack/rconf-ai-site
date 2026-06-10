@@ -93,6 +93,7 @@ countItems.forEach((item) => countObserver.observe(item));
 const requestModals = document.querySelectorAll(".request-modal");
 const requestOpenButtons = document.querySelectorAll(".demo-request-open, .audit-request-open");
 const requestCloseButtons = document.querySelectorAll("[data-request-close]");
+const storyCards = document.querySelectorAll(".story-card");
 
 const closeRequestModal = () => {
   requestModals.forEach((modal) => {
@@ -132,3 +133,40 @@ document.addEventListener("keydown", (event) => {
 });
 
 closeRequestModal();
+
+const resetStoryCard = (card) => {
+  card.classList.remove("is-flipped");
+};
+
+const resetOtherStoryCards = (activeCard) => {
+  storyCards.forEach((card) => {
+    if (card !== activeCard) resetStoryCard(card);
+  });
+};
+
+const isTouchLayout = () => window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+storyCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    if (!isTouchLayout()) return;
+    if (event.target.closest(".story-back-copy a")) return;
+
+    event.preventDefault();
+    resetOtherStoryCards(card);
+    card.classList.toggle("is-flipped");
+  });
+});
+
+const storyResetObserver = new IntersectionObserver((entries) => {
+  if (!isTouchLayout()) return;
+
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
+      resetStoryCard(entry.target);
+    }
+  });
+}, {
+  threshold: [0, 0.2, 0.35, 0.6]
+});
+
+storyCards.forEach((card) => storyResetObserver.observe(card));

@@ -6459,6 +6459,17 @@ body.request-lock {
   pointer-events: none !important;
 }
 
+/* Mobile case cards: avoid sticky touch-hover and reset flip state through JS. */
+@media (hover: none), (pointer: coarse) {
+  .story-card:hover .story-flip {
+    transform: none;
+  }
+
+  .story-card.is-flipped .story-flip {
+    transform: rotateY(180deg);
+  }
+}
+
 /* Final mobile hero fit: keep the real title and CTA readable in narrow screenshots/mockups. */
 @media (max-width: 760px) {
   .hero h1 {
